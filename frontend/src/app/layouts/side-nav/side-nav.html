@@ -1,0 +1,19 @@
+<mat-sidenav-container>
+    <mat-sidenav></mat-sidenav>
+    <mat-sidenav-content>
+        <div class="SpendWiseLogo flex pl-[20px] pt-[20px] items-center">
+            <img src="wallet.svg" class="h-[50px] w-[50px] pr-[5px]">
+            <h1 class="font-bold text-xl">SpendWise</h1>
+        </div>
+
+        <ul class="navList">
+            @for(tab of routingService.navListObject; track tab.id){
+            <li class="navItem" [class.activeTab]="tab.id === this.appStateService.activeTabIndex()" (click)="updateActivetab(tab.id)">
+                <mat-icon>{{tab.icon}}</mat-icon>
+                {{tab.name}}
+            </li>
+            }
+        </ul>
+        <mat-divider class="sideNavDivider"></mat-divider>
+    </mat-sidenav-content>
+</mat-sidenav-container>

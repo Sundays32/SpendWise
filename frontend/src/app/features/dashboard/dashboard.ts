@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { User } from '../../entities/User';
+import { CurrentUserService } from '../../core/services/currentUser.service';
 
 @Component({
   imports: [],
@@ -6,4 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
 })
-export class Dashboard {}
+export class Dashboard {
+  public currentUserService = inject(CurrentUserService);
+  public user: User = this.currentUserService.currentUser();
+}

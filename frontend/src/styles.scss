@@ -1,5 +1,34 @@
 
 @use './styles/theme';
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    // color: mat.$azure-palette,
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+/* Override ONLY the selected state of mat-slide-toggle */
+mat-slide-toggle {
+  @include mat.slide-toggle-overrides((
+    selected-track-color: var(--accent-bronze),
+    selected-hover-track-color: var(--accent-bronze),
+    selected-focus-track-color: var(--accent-bronze),
+    selected-pressed-track-color: var(--accent-bronze),
+    selected-handle-color: #ffffff,
+    selected-hover-handle-color: #ffffff,
+    selected-focus-handle-color: #ffffff,
+    selected-pressed-handle-color: #ffffff,
+    unselected-handle-color: var(--accent-gold),
+    unselected-hover-handle-color: var(--accent-gold),
+    unselected-focus-handle-color: var(--accent-gold),
+    unselected-pressed-handle-color: var(--accent-gold),
+    selected-icon-color: var(--accent-bronze),
+  ));
+}
 
 * {
   box-sizing: border-box;

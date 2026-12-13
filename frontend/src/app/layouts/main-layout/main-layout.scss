@@ -1,0 +1,28 @@
+.sidebar{
+    border-right: 2px solid var(--accent-bronze);
+}
+
+.searchBox{
+    border-radius: 15px;
+    background-color: var(--search-bg);
+    padding-left: 20px;
+}
+.userProfile{
+    border-radius: 50%;
+    height: 36px;
+    width: 36px;
+    background-color: var(--accent-bronze);
+    color: white;
+    margin-right: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.notificationBell{
+    &::ng-deep .mat-badge-content.mat-badge-active{
+        background-color: var(--accent-bronze);
+        color: white;
+    }
+}
