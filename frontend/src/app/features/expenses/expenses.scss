@@ -40,8 +40,14 @@
         overflow: hidden;
         border: 2px solid var(--accent-gold);
 
-        .expenseTableSection {
-            background-color: #FFFFFF;
+        .expenseTableSection::ng-deep {
+            background-color: var(--bg-surface);
+            .mat-sort-header-content{
+                color: var(--text-primary);
+            }
+            .mat-mdc-cell{
+                color: var(--text-secondary);
+            }
         }
     }
 
