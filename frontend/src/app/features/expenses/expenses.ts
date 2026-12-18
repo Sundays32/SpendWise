@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Expense } from '../../entities/Expense';
@@ -7,6 +7,8 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatDialog } from '@angular/material/dialog';
+import { AddExpenseDialogComponent } from '../../layouts/add-expense-dialog/add-expense-dialog';
 
 @Component({
   imports: [MatButtonModule, MatIcon, MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatSortModule],
@@ -20,7 +22,8 @@ export class Expenses {
     { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
   ];
   public displayedColumns: string[] = ["date", "description", "expenseCategory", "paymentMethod", "amount"];
-  public dataSource = new MatTableDataSource<Expense>(this.expensesData)
+  public dataSource = new MatTableDataSource<Expense>(this.expensesData);
+  public dialog = inject(MatDialog);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -34,4 +37,14 @@ export class Expenses {
     const filterText = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterText.trim().toLowerCase();
   }
+
+  public openAddExpenseDialog() {
+    const dialogRef = this.dialog.open(AddExpenseDialogComponent, {
+      width: '50vw',
+      height: '80vh',
+      maxWidth: 'unset',
+      disableClose: true
+    });
+  }
+
 }

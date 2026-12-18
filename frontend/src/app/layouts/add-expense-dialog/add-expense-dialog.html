@@ -1,0 +1,77 @@
+<div class="addExpenseModalContent">
+    <div class="addExpenseHeaderSection">
+        <div class="expenseLogo">
+            <img src="wallet.svg" alt="Wallet">
+        </div>
+        <div class="expenseHeader">
+            <h1>Add expense</h1>
+            <p>Track an expense from your list </p>
+        </div>
+    </div>
+    <div class="expenseDetails">
+        <div class="amountField expenseField">
+            <mat-label>Amount</mat-label>
+            <div class="inputField">
+                <span matPrefix class="rupee-prefix fieldPrefix">₹</span>
+                <input matInput placeholder="0.0">
+            </div>
+        </div>
+
+        <div class="dateField expenseField">
+            <mat-label>Date</mat-label>
+            <div class="inputField">
+                <mat-icon matPrefix class="fieldPrefix">calendar_today</mat-icon>
+                <input matInput [matDatepicker]="picker1" placeholder="MM/DD/YYYY">
+                <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                <mat-datepicker-toggle matIconSuffix [for]="picker1" />
+                <mat-datepicker #picker1 />
+            </div>
+        </div>
+
+        <div class="descriptionField expenseField">
+            <mat-label>Description</mat-label>
+            <div class="inputField">
+                <input matInput placeholder="e.g. Grocery, bike, ...">
+            </div>
+        </div>
+        <div class="amountField expenseField">
+            <mat-label>Amount</mat-label>
+            <div class="inputField">
+                <span matPrefix class="rupee-prefix fieldPrefix">₹</span>
+                <input matInput placeholder="0.0">
+            </div>
+        </div>
+
+        <div class="dateField expenseField">
+            <mat-label>Date</mat-label>
+            <div class="inputField">
+                <mat-icon matPrefix class="fieldPrefix">calendar_today</mat-icon>
+                <input matInput [matDatepicker]="picker2" placeholder="MM/DD/YYYY">
+                <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+                <mat-datepicker-toggle matIconSuffix [for]="picker2" />
+                <mat-datepicker #picker2 />
+            </div>
+        </div>
+
+        <div class="descriptionField expenseField">
+            <mat-label>Description</mat-label>
+            <div class="inputField">
+                <input matInput placeholder="e.g. Grocery, bike, ...">
+            </div>
+        </div>
+
+
+    </div>
+    <div class="expenseFooter">
+        <div class="expenseFooterText">
+            Expenses can be edited later
+        </div>
+        <div class="expenseFooterActions">
+            <button matButton="outlined" (click)="closeExpenseDialog()">Cancel</button>
+            <button matFab extended class="addExpBtn">
+                <mat-icon>add</mat-icon>
+                Add expense
+            </button>
+        </div>
+    </div>
+</div>

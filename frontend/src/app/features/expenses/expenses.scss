@@ -1,3 +1,7 @@
+:host .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: unset;
+}
+
 .expensesBody {
     padding-left: 30px;
     padding-top: 20px;
@@ -42,10 +46,12 @@
 
         .expenseTableSection::ng-deep {
             background-color: var(--bg-surface);
-            .mat-sort-header-content{
+
+            .mat-sort-header-content {
                 color: var(--text-primary);
             }
-            .mat-mdc-cell{
+
+            .mat-mdc-cell {
                 color: var(--text-secondary);
             }
         }

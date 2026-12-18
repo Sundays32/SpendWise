@@ -1,0 +1,141 @@
+.addExpenseModalContent {
+    background-color: var(--bg-primary);
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+
+    .addExpenseHeaderSection {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 50px;
+
+        .expenseLogo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--bg-elevated);
+        }
+
+        .expenseHeader {
+            h1 {
+                color: var(--text-primary);
+                font-weight: bold;
+                font-size: 25px;
+            }
+
+            p {
+                color: var(--text-secondary);
+            }
+        }
+    }
+
+    .expenseDetails {
+        background-color: var(--bg-elevated);
+        height: 100%;
+        padding: 20px 50px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        .expenseField {
+            display: flex;
+            flex-direction: column;
+            // margin-left: 20px;
+            font-weight: bold;
+            color: var(--text-primary);
+            width: 45%;
+
+            .inputField {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                min-width: 100px;
+                max-width: 500px;
+                background-color: var(--bg-primary);
+                border-radius: 5px;
+                height: 40px;
+
+                .fieldPrefix {
+                    display: flex;
+                    justify-content: center;
+                    width: 60px;
+                    font-size: 25px;
+                    color: var(--text-secondary);
+                }
+
+                input {
+                    height: 38px;
+                    width: 100%;
+                    font-weight: bold;
+                    color: var(--text-secondary);
+                    padding-left: 10px;
+
+                    &:focus-visible {
+                        outline: 2px solid var(--accent-gold) !important;
+                    }
+
+                }
+
+            }
+
+            &.descriptionField {
+                width: 100%;
+
+                .inputField {
+                    max-width: unset;
+                }
+            }
+        }
+    }
+
+    .expenseFooter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        padding-bottom: 0;
+
+        .expenseFooterText {
+            color: var(--text-secondary);
+            width: 70%;
+        }
+
+        .expenseFooterActions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .addExpBtn::ng-deep {
+                height: 40px;
+
+                .mat-mdc-button-persistent-ripple.mdc-fab__ripple {
+                    background: linear-gradient(90deg,
+                            var(--accent-gold) 0%,
+                            var(--accent-bronze) 30%,
+                            var(--accent-bronze) 65%,
+                            var(--accent-gold) 100%);
+
+                }
+
+                .mdc-button__label,
+                mat-icon {
+                    color: #FFFFFF;
+                }
+            }
+        }
+    }
+}
+
+::ng-deep mat-calendar {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+
+    .mat-calendar-body-label {
+        padding: 0;
+        visibility: hidden;
+    }
+}
