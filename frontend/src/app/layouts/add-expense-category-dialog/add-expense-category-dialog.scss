@@ -1,0 +1,234 @@
+.addExpenseCategoryModalContent {
+    background-color: var(--bg-primary);
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+
+    .addExpenseCategoryHeaderSection {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 50px;
+
+        .expenseCategoryLogo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--bg-elevated);
+        }
+
+        .expenseCategoryHeader {
+            h1 {
+                color: var(--text-primary);
+                font-weight: bold;
+                font-size: 25px;
+            }
+
+            p {
+                color: var(--text-secondary);
+            }
+        }
+    }
+
+    .expenseCategoryDetails {
+        // background-color: var(--bg-elevated);
+        height: 100%;
+        padding: 10px 50px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        .expenseCategoryInfo {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-right: 20px;
+
+            .expenseCategoryField {
+                display: flex;
+                flex-direction: column;
+                // margin-right: 20px;
+                font-weight: bold;
+                color: var(--text-primary);
+                // width: 45%;
+
+                .inputField {
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    min-width: 100px;
+                    max-width: 500px;
+                    background-color: var(--bg-primary);
+                    border-radius: 5px;
+                    height: 40px;
+
+                    .fieldPrefix {
+                        display: flex;
+                        justify-content: center;
+                        width: 60px;
+                        font-size: 25px;
+                        color: var(--text-secondary);
+                    }
+
+                    input,
+                    textarea {
+                        height: 38px;
+                        width: 100%;
+                        font-weight: bold;
+                        color: var(--text-secondary);
+                        padding-left: 10px;
+                        border-radius: 10px;
+                        background-color: var(--search-bg);
+
+                        &:focus-visible {
+                            outline: 2px solid var(--accent-gold) !important;
+                        }
+
+                    }
+
+                }
+
+                &.descriptionField {
+                    // width: 100% !important;
+                    gap: 20px;
+
+                    .inputField {
+                        max-width: unset;
+
+                        textarea {
+                            height: 80px !important;
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+
+            .expenseCategoryIconSelect {
+                margin-top: 20px;
+
+                .expenseCategoryIconsSet {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+
+                    button {
+                        width: 50px;
+                        height: 50px;
+
+                        mat-icon {
+                            background-color: var(--search-bg);
+                            width: 50px;
+                            height: 50px;
+                            font-size: 30px;
+                            border-radius: 12px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                        }
+
+                        &.selectedCategory {
+                            border: 3px solid var(--accent-bronze);
+                        }
+                    }
+                }
+
+                mat-label {
+                    font-weight: bold;
+                }
+            }
+        }
+
+        .expenseCategoryIconPreview {
+            padding-top: 20px;
+
+            .expenseCategoryIconSection {
+                border-left: 1px solid var(--accent-gold);
+                height: 100%;
+                width: 100%;
+                padding: 0 0 20px 20px;
+
+                .expenseCategoryIconPreviewBG {
+                    background-color: var(--search-bg);
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+                    border-radius: 20px;
+
+                    img {
+                        width: 120px;
+                    }
+
+                    mat-label {
+                        font-weight: bold;
+                        color: var(--text-primary);
+                        font-size: 20px;
+                        margin-top: 10px;
+                    }
+
+                    p {
+                        color: var(--text-secondary);
+                        font-weight: bold;
+                    }
+                }
+            }
+        }
+
+
+    }
+
+    .expenseCategoryFooter {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin: 0 30px;
+        padding: 15px;
+        padding-bottom: 0;
+        padding-right: 0;
+        border-top: 1px solid var(--accent-gold);
+
+        .expenseCategoryFooterText {
+            color: var(--text-secondary);
+            width: 70%;
+        }
+
+        .expenseCategoryFooterActions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .addExpBtn::ng-deep {
+                height: 40px;
+
+                .mat-mdc-button-persistent-ripple.mdc-fab__ripple {
+                    background: linear-gradient(90deg,
+                            var(--accent-gold) 0%,
+                            var(--accent-bronze) 30%,
+                            var(--accent-bronze) 65%,
+                            var(--accent-gold) 100%);
+
+                }
+
+                .mdc-button__label,
+                mat-icon {
+                    color: #FFFFFF;
+                }
+            }
+        }
+    }
+}
+
+::ng-deep mat-calendar {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+
+    .mat-calendar-body-label {
+        padding: 0;
+        visibility: hidden;
+    }
+}

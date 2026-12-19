@@ -1,0 +1,58 @@
+<div class="addExpenseCategoryModalContent">
+    <div class="addExpenseCategoryHeaderSection">
+        <div class="expenseCategoryLogo">
+            <img src="wallet.svg" alt="Wallet">
+        </div>
+        <div class="expenseCategoryHeader">
+            <h1>Add expense category</h1>
+            <p>Track an expense from your list </p>
+        </div>
+    </div>
+    <div class="expenseCategoryDetails">
+        <div class="expenseCategoryInfo w-[60%]">
+            <div class="expenseCategoryField">
+                <mat-label>Category Name</mat-label>
+                <div class="inputField">
+                    <input matInput placeholder="e.g. Grocery, bike, ...">
+                </div>
+            </div>
+            <div class="descriptionField expenseCategoryField">
+                <mat-label>Description (Optional)</mat-label>
+                <div class="inputField">
+                    <textarea matInput placeholder="Add a short description"></textarea>
+                </div>
+            </div>
+            <div class="expenseCategoryIconSelect">
+                <mat-label>Icon</mat-label>
+                <div class="expenseCategoryIconsSet">
+                    @for(icon of iconsList; track icon.id){
+                    <!-- <mat-icon [class.selectedCategory]="selectedCategoryId === icon.id">{{icon.matIconName}}</mat-icon> -->
+                    <button matFab [class.selectedCategory]="selectedCategoryIcon.id === icon.id"
+                        (click)="selectCategory(icon.id)">
+                        <mat-icon>{{icon.matIconName}}</mat-icon>
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="expenseCategoryIconPreview w-[40%]">
+            <div class="expenseCategoryIconSection">
+                <div class="expenseCategoryIconPreviewBG">
+                    <img [src]="selectedCategoryIcon.categoryImage" alt="Shopping">
+                    <mat-label>{{selectedCategory.categoryIcon.iconName}}</mat-label>
+                    <p>{{selectedCategory.categoryDescription}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="expenseCategoryFooter">
+        <div class="expenseCategoryFooterActions">
+            <button matButton="outlined" (click)="closeExpenseCategoryDialog()">Cancel</button>
+            <button matFab extended class="addExpBtn">
+                <mat-icon>add</mat-icon>
+                Save category
+            </button>
+        </div>
+    </div>
+</div>

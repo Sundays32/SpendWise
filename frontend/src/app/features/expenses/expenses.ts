@@ -20,6 +20,27 @@ export class Expenses {
   public expensesData: Expense[] = [
     { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
     { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test1', date: "14/12/2026", expenseCategory: "Food", amount: 100, paymentMethod: "UPI" },
+    { id: 0, description: 'Test2', date: "14/12/2026", expenseCategory: "Bike", amount: 100, paymentMethod: "UPI" },
   ];
   public displayedColumns: string[] = ["date", "description", "expenseCategory", "paymentMethod", "amount"];
   public dataSource = new MatTableDataSource<Expense>(this.expensesData);
