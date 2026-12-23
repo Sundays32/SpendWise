@@ -16,17 +16,54 @@ export class Categories {
 
   public dialog = inject(MatDialog);
   public categoryList: CategoryExtended[] = [
-    { id: 0, categoryName: 'Groceries', categoryDescription: 'Shopping, groceries etc..', categoryIcon: { id: 0, iconName: 'Shopping', matIconName: 'shopping_basket', categoryImage: 'shopping.svg' }, transactionCount: 3 },
-    { id: 1, categoryName: 'Food', categoryDescription: 'Swiggy order', categoryIcon: { id: 1, iconName: 'Food', matIconName: 'restaurant', categoryImage: 'restaurant.svg' }, transactionCount: 7 },
-    { id: 2, categoryName: 'Maintainance', categoryDescription: 'Car repairs', categoryIcon: { id: 2, iconName: 'Car', matIconName: 'directions_car', categoryImage: 'car.svg' }, transactionCount: 2 },
-    { id: 3, categoryName: 'Health and Wellness', categoryDescription: 'Deoderants and meds', categoryIcon: { id: 5, iconName: 'Health', matIconName: 'favorite', categoryImage: 'health.svg' }, transactionCount: 1 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
-    { id: 3, categoryName: 'Health and Wellness', categoryDescription: 'Deoderants and meds', categoryIcon: { id: 5, iconName: 'Health', matIconName: 'favorite', categoryImage: 'health.svg' }, transactionCount: 1 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
-    { id: 4, categoryName: 'Others', categoryDescription: 'Charity', categoryIcon: { id: 8, iconName: 'Others', matIconName: 'more_horiz', categoryImage: 'others.svg' }, transactionCount: 5 },
+    {
+      id: 1,
+      categoryName: 'Groceries',
+      categoryDescription: 'Shopping and groceries',
+      categoryIcon: {
+        id: 1,
+        iconName: 'Shopping',
+        matIconName: 'shopping_basket',
+        categoryImage: 'shopping.svg'
+      },
+      transactionCount: 3
+    },
+    {
+      id: 2,
+      categoryName: 'Food',
+      categoryDescription: 'Restaurants and food orders',
+      categoryIcon: {
+        id: 2,
+        iconName: 'Food',
+        matIconName: 'restaurant',
+        categoryImage: 'restaurant.svg'
+      },
+      transactionCount: 7
+    },
+    {
+      id: 3,
+      categoryName: 'Vehicle Maintenance',
+      categoryDescription: 'Bike and car maintenance',
+      categoryIcon: {
+        id: 3,
+        iconName: 'Car',
+        matIconName: 'directions_car',
+        categoryImage: 'car.svg'
+      },
+      transactionCount: 2
+    },
+    {
+      id: 4,
+      categoryName: 'Healthcare',
+      categoryDescription: 'Medical and wellness expenses',
+      categoryIcon: {
+        id: 4,
+        iconName: 'Health',
+        matIconName: 'favorite',
+        categoryImage: 'health.svg'
+      },
+      transactionCount: 1
+    }
   ];
 
 

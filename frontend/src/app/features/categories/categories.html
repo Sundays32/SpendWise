@@ -19,11 +19,11 @@
             <div class="categoryCard">
                 <div class="categoryCardIcon">
                     <div class="categoryImageBG">
-                        <img [src]="category.categoryIcon.categoryImage" alt="Shopping">
+                        <img [src]="'/' + category.categoryIcon.categoryImage" [alt]="category.categoryName" />
                     </div>
                 </div>
                 <div class="categoryCardTitle">
-                    <mat-label>{{category.categoryIcon.iconName}}</mat-label>
+                    <mat-label>{{category.categoryName}}</mat-label>
                 </div>
                 <div class="categoryCardDesc">
                     <mat-label>{{category.categoryDescription}}</mat-label>
