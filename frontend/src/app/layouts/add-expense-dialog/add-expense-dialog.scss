@@ -1,126 +1,272 @@
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
 .addExpenseModalContent {
-    background-color: var(--bg-primary);
-    padding: 15px 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
+    width: 100%;
+    max-height: calc(100vh - 48px);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-sizing: border-box;
+    overflow: hidden;
 
+    // HEADER
     .addExpenseHeaderSection {
         display: flex;
         align-items: center;
-        gap: 15px;
-        padding: 15px 50px;
+        gap: 25px;
+        padding: 25px 40px;
+        background-color: var(--bg-primary);
+        border-bottom: 1px solid var(--border-color);
+        flex-shrink: 0;
 
         .expenseLogo {
-            width: 60px;
-            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 105px;
+            height: 105px;
+            min-width: 105px;
             border-radius: 50%;
-            background-color: var(--bg-elevated);
+            background-color: #F9E5C8;
+
+            img {
+                display: block;
+                width: 65px;
+                height: 65px;
+                object-fit: contain;
+            }
         }
 
         .expenseHeader {
+            flex: 1;
+            min-width: 0;
+
             h1 {
+                margin: 0 0 8px;
                 color: var(--text-primary);
-                font-weight: bold;
-                font-size: 25px;
+                font-size: 30px;
+                font-weight: 700;
+                line-height: 1.3;
             }
 
             p {
+                margin: 0;
                 color: var(--text-secondary);
+                font-size: 17px;
+                line-height: 1.5;
             }
         }
-    }
 
-    .expenseDetails {
-        background-color: var(--bg-elevated);
-        height: 100%;
-        padding: 20px 50px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-
-        .expenseField {
-            display: flex;
-            flex-direction: column;
-            // margin-left: 20px;
-            font-weight: bold;
+        .closeDialogButton {
+            align-self: flex-start;
+            flex-shrink: 0;
             color: var(--text-primary);
-            width: 45%;
 
-            .inputField {
-                display: flex;
-                align-items: center;
-                width: 100%;
-                min-width: 100px;
-                max-width: 500px;
-                background-color: var(--bg-primary);
-                border-radius: 5px;
-                height: 40px;
-
-                .fieldPrefix {
-                    display: flex;
-                    justify-content: center;
-                    width: 60px;
-                    font-size: 25px;
-                    color: var(--text-secondary);
-                }
-
-                input {
-                    height: 38px;
-                    width: 100%;
-                    font-weight: bold;
-                    color: var(--text-secondary);
-                    padding-left: 10px;
-
-                    &:focus-visible {
-                        outline: 2px solid var(--accent-gold) !important;
-                    }
-
-                }
-
-            }
-
-            &.descriptionField {
-                width: 100%;
-
-                .inputField {
-                    max-width: unset;
-                }
+            mat-icon {
+                font-size: 28px;
+                width: 28px;
+                height: 28px;
             }
         }
     }
 
+    // FORM
+    form {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    // FORM GRID
+    .expenseDetails {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 30px;
+        row-gap: 18px;
+        padding: 25px 40px;
+        background-color: var(--bg-surface);
+        align-content: start;
+        box-sizing: border-box;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    // INDIVIDUAL FIELDS
+    .expenseField {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        width: 100%;
+
+        mat-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.4;
+
+            span {
+                color: #C94040;
+            }
+        }
+
+        mat-form-field {
+            width: 100%;
+            font-size: 16px;
+        }
+
+        &.fullWidth {
+            grid-column: 1 / -1;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 65px;
+        }
+
+        .fieldPrefix {
+            padding-right: 10px;
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+
+        &.amountField{
+            &::ng-deep .mat-mdc-text-field-wrapper {
+            padding-left: 12px;
+        }
+        }
+
+    }
+
+    // ANGULAR MATERIAL INPUTS
+    ::ng-deep {
+        .mat-mdc-form-field {
+            width: 100%;
+        }
+
+        .mat-mdc-text-field-wrapper {
+            background-color: var(--bg-primary) !important;
+            border-radius: 13px !important;
+        }
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+            border-color: var(--border-color) !important;
+        }
+
+        .mat-mdc-form-field-infix {
+            min-height: 55px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        .mat-mdc-input-element {
+            color: var(--text-primary) !important;
+            font-size: 16px;
+        }
+
+        .mat-mdc-input-element::placeholder {
+            color: var(--text-secondary) !important;
+            opacity: 1;
+        }
+        .mat-mdc-select-panel{
+            background-color: var(--bg-elevated);
+        }
+
+        .mat-mdc-select-value,
+        .mat-mdc-select-placeholder {
+            color: var(--text-primary) !important;
+            font-size: 16px;
+        }
+
+        .mat-mdc-form-field-icon-prefix,
+        .mat-mdc-form-field-icon-suffix {
+            color: var(--text-primary);
+        }
+
+        .mat-mdc-form-field-subscript-wrapper {
+            display: none;
+        }
+
+        .mat-mdc-form-field-focus-overlay {
+            background-color: transparent;
+        }
+
+        .mat-mdc-form-field.mat-focused {
+
+            .mdc-notched-outline__leading,
+            .mdc-notched-outline__notch,
+            .mdc-notched-outline__trailing {
+                border-color: var(--accent-bronze) !important;
+                border-width: 2px !important;
+            }
+        }
+
+        textarea.mat-mdc-input-element {
+            min-height: 65px;
+            line-height: 1.5;
+        }
+    }
+
+    // FOOTER
     .expenseFooter {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 15px;
-        padding-bottom: 0;
+        gap: 20px;
+        padding: 15px 35px;
+        background-color: var(--bg-primary);
+        border-top: 1px solid var(--border-color);
+        flex-shrink: 0;
 
         .expenseFooterText {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             color: var(--text-secondary);
-            width: 70%;
+            font-size: 15px;
+
+            mat-icon {
+                width: 21px;
+                height: 21px;
+                font-size: 21px;
+            }
         }
 
         .expenseFooterActions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-shrink: 0;
 
-            .addExpBtn::ng-deep {
-                height: 40px;
+            .cancelButton {
+                height: 55px;
+                min-width: 125px;
+                padding: 0 25px;
+                border: 1px solid var(--accent-bronze);
+                border-radius: 28px;
+                color: var(--accent-bronze);
+                font-size: 16px;
+            }
 
-                .mat-mdc-button-persistent-ripple.mdc-fab__ripple {
-                    background: linear-gradient(90deg,
-                            var(--accent-gold) 0%,
-                            var(--accent-bronze) 30%,
-                            var(--accent-bronze) 65%,
-                            var(--accent-gold) 100%);
+            .addExpBtn {
+                height: 55px;
+                padding: 0 25px;
+                border-radius: 28px;
+                background: linear-gradient(90deg,
+                        var(--accent-bronze),
+                        var(--accent-gold));
 
-                }
-
-                .mdc-button__label,
+                &::ng-deep .mdc-button__label,
                 mat-icon {
                     color: #FFFFFF;
                 }
@@ -129,13 +275,69 @@
     }
 }
 
+// CALENDAR
 ::ng-deep mat-calendar {
     background-color: var(--bg-primary);
     border: 2px solid var(--accent-gold);
     border-radius: 10px;
+}
 
-    .mat-calendar-body-label {
-        padding: 0;
-        visibility: hidden;
+// TABLET AND MOBILE
+@media (max-width: 768px) {
+    .addExpenseModalContent {
+        .addExpenseHeaderSection {
+            padding: 20px;
+            gap: 15px;
+
+            .expenseLogo {
+                width: 65px;
+                height: 65px;
+                min-width: 65px;
+
+                img {
+                    width: 45px;
+                    height: 45px;
+                }
+            }
+
+            .expenseHeader {
+                h1 {
+                    font-size: 22px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .expenseDetails {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 20px;
+            gap: 12px;
+        }
+
+        .expenseField.fullWidth {
+            grid-column: auto;
+        }
+
+        .expenseFooter {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 15px 20px;
+
+            .expenseFooterText {
+                width: 100%;
+            }
+
+            .expenseFooterActions {
+                width: 100%;
+
+                button {
+                    flex: 1;
+                }
+            }
+        }
     }
 }
+

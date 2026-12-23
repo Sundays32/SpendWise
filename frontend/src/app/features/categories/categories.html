@@ -15,7 +15,7 @@
             </button>
         </div>
         <div class="categoriesDescBody">
-            @for(category of categoryList; track category.id){
+            @for(category of categoryList(); track category.id){
             <div class="categoryCard">
                 <div class="categoryCardIcon">
                     <div class="categoryImageBG">
@@ -33,8 +33,13 @@
                         <p>{{category.transactionCount}} transactions</p>
                     </div>
                     <div class="categoryActions">
-                        <mat-icon (click)="openAddCategoriesDialog()">edit</mat-icon>
-                        <mat-icon>delete</mat-icon>
+                        <button mat-icon-button aria-label="Edit category" (click)="openAddCategoriesDialog(category)">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+
+                        <button mat-icon-button aria-label="Delete category" (click)="deleteCategory(category)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
                     </div>
                 </div>
             </div>

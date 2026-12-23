@@ -51,7 +51,7 @@
             .expenseTableSection::ng-deep {
                 background-color: var(--bg-surface);
 
-                .mat-sort-header-content {
+                .mat-sort-header-content,.mat-mdc-header-cell {
                     color: var(--text-primary);
                 }
 
@@ -59,6 +59,10 @@
                     color: var(--text-secondary);
                 }
             }
+        }
+
+        ::ng-deep.mat-mdc-select-panel{
+            background-color: var(--bg-elevated);
         }
     }
 

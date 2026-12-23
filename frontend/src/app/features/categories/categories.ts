@@ -1,13 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
 import { AddExpenseCategoryDialogComponent } from '../../layouts/add-expense-category-dialog/add-expense-category-dialog';
 import { MatLabel } from '@angular/material/form-field';
 import { Category, CategoryExtended } from '../../entities/Category';
 
 @Component({
-  imports: [MatButtonModule, MatIcon, MatLabel],
+  imports: [MatButtonModule, MatIconModule, MatLabel],
   selector: 'app-categories',
   styleUrl: './categories.scss',
   templateUrl: './categories.html',
@@ -15,7 +15,7 @@ import { Category, CategoryExtended } from '../../entities/Category';
 export class Categories {
 
   public dialog = inject(MatDialog);
-  public categoryList: CategoryExtended[] = [
+  public categoryList = signal<CategoryExtended[]>([
     {
       id: 1,
       categoryName: 'Groceries',
@@ -64,15 +64,69 @@ export class Categories {
       },
       transactionCount: 1
     }
-  ];
+  ]);
 
 
-  public openAddCategoriesDialog() {
+  public openAddCategoriesDialog(category?: CategoryExtended): void {
     const dialogRef = this.dialog.open(AddExpenseCategoryDialogComponent, {
       width: '50vw',
       height: '80vh',
       maxWidth: 'unset',
-      disableClose: true
+      disableClose: true,
+      data: {
+        category: category ?? null
+      }
     });
+
+    dialogRef.afterClosed().subscribe((result: Category | undefined) => {
+      if (!result) return;
+
+      if (category) {
+        // UPDATE
+        this.categoryList.update(categories =>
+          categories.map(item =>
+            item.id === category.id
+              ? {
+                ...result,
+                id: category.id,
+                transactionCount: category.transactionCount
+              }
+              : item
+          )
+        );
+      } else {
+        // CREATE
+        const newCategory: CategoryExtended = {
+          ...result,
+          id: this.getNextCategoryId(),
+          transactionCount: 0
+        };
+
+        this.categoryList.update(categories => [
+          ...categories,
+          newCategory
+        ]);
+      }
+    });
+  }
+
+  private getNextCategoryId(): number {
+    const categories = this.categoryList();
+
+    return categories.length
+      ? Math.max(...categories.map(category => category.id)) + 1
+      : 1;
+  }
+
+  public deleteCategory(category: CategoryExtended): void {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${category.categoryName}"?`
+    );
+
+    if (!confirmed) return;
+
+    this.categoryList.update(categories =>
+      categories.filter(item => item.id !== category.id)
+    );
   }
 }

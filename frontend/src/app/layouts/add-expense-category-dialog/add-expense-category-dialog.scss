@@ -3,7 +3,7 @@
     padding: 15px 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    // justify-content: space-between;
     height: 100%;
 
     .addExpenseCategoryHeaderSection {
@@ -35,7 +35,7 @@
     .expenseCategoryDetails {
         // background-color: var(--bg-elevated);
         height: 100%;
-        padding: 10px 50px;
+        padding: 0px 50px;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;

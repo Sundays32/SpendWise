@@ -1,76 +1,139 @@
 <div class="addExpenseModalContent">
+
+    <!-- Header -->
     <div class="addExpenseHeaderSection">
         <div class="expenseLogo">
-            <img src="wallet.svg" alt="Wallet">
+            <img src="wallet.svg" alt="SpendWise wallet">
         </div>
+
         <div class="expenseHeader">
-            <h1>Add expense</h1>
-            <p>Track an expense from your list </p>
+            <h1>{{ isEditMode ? 'Edit Expense' : 'Add Expense' }}</h1>
+            <p>
+                {{ isEditMode
+                ? 'Update your expense details.'
+                : 'Track a new expense in your account.' }}
+            </p>
         </div>
+
+        <button mat-icon-button class="closeDialogButton" type="button" aria-label="Close dialog"
+            (click)="closeExpenseDialog()">
+            <mat-icon>close</mat-icon>
+        </button>
     </div>
-    <div class="expenseDetails">
-        <div class="amountField expenseField">
-            <mat-label>Amount</mat-label>
-            <div class="inputField">
-                <span matPrefix class="rupee-prefix fieldPrefix">₹</span>
-                <input matInput placeholder="0.0">
+
+    <!-- Form -->
+    <form [formGroup]="expenseForm" (ngSubmit)="saveExpense()">
+
+        <div class="expenseDetails">
+
+            <!-- Amount -->
+            <div class="expenseField amountField">
+                <mat-label>Amount <span>*</span></mat-label>
+
+                <mat-form-field appearance="outline">
+                    <span matPrefix class="fieldPrefix">₹</span>
+                    <input matInput type="number" min="0.01" placeholder="0.00" formControlName="amount">
+                </mat-form-field>
+            </div>
+
+            <!-- Date -->
+            <div class="expenseField">
+                <mat-label>Date <span>*</span></mat-label>
+
+                <mat-form-field appearance="outline">
+                    <mat-icon matPrefix>calendar_today</mat-icon>
+
+                    <input matInput [matDatepicker]="picker" placeholder="Select date" formControlName="date">
+
+                    <mat-datepicker-toggle matIconSuffix [for]="picker">
+                    </mat-datepicker-toggle>
+
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <!-- Description -->
+            <div class="expenseField fullWidth">
+                <mat-label>Description <span>*</span></mat-label>
+
+                <mat-form-field appearance="outline">
+                    <input matInput placeholder="e.g. Grocery shopping, Uber ride..." formControlName="description">
+                </mat-form-field>
+            </div>
+
+            <!-- Category -->
+            <div class="expenseField">
+                <mat-label>Category <span>*</span></mat-label>
+
+                <mat-form-field appearance="outline">
+                    <mat-icon matPrefix>sell</mat-icon>
+
+                    <mat-select placeholder="Select category" formControlName="expenseCategory">
+
+                        @for (category of categories; track category) {
+                        <mat-option [value]="category">
+                            {{ category }}
+                        </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="expenseField">
+                <mat-label>Payment Method <span>*</span></mat-label>
+
+                <mat-form-field appearance="outline">
+                    <mat-icon matPrefix>credit_card</mat-icon>
+
+                    <mat-select placeholder="Select payment method" formControlName="paymentMethod">
+
+                        @for (method of paymentMethods; track method) {
+                        <mat-option [value]="method">
+                            {{ method }}
+                        </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- Notes -->
+            <div class="expenseField fullWidth">
+                <mat-label>Notes (Optional)</mat-label>
+
+                <mat-form-field appearance="outline">
+                    <textarea matInput rows="3" placeholder="Add any additional notes..." formControlName="notes">
+                    </textarea>
+                </mat-form-field>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="expenseFooter">
+
+            <div class="expenseFooterText">
+                <mat-icon>info_outline</mat-icon>
+                <span>You can edit this expense later.</span>
+            </div>
+
+            <div class="expenseFooterActions">
+
+                <button mat-button type="button" class="cancelButton" (click)="closeExpenseDialog()">
+                    Cancel
+                </button>
+
+                <button matFab extended type="submit" class="addExpBtn">
+
+                    <mat-icon>
+                        {{ isEditMode ? 'save' : 'add' }}
+                    </mat-icon>
+
+                    {{ isEditMode ? 'Update Expense' : 'Save Expense' }}
+                </button>
+
             </div>
         </div>
 
-        <div class="dateField expenseField">
-            <mat-label>Date</mat-label>
-            <div class="inputField">
-                <mat-icon matPrefix class="fieldPrefix">calendar_today</mat-icon>
-                <input matInput [matDatepicker]="picker1" placeholder="MM/DD/YYYY">
-                <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
-                <mat-datepicker-toggle matIconSuffix [for]="picker1" />
-                <mat-datepicker #picker1 />
-            </div>
-        </div>
-
-        <div class="descriptionField expenseField">
-            <mat-label>Description</mat-label>
-            <div class="inputField">
-                <input matInput placeholder="e.g. Grocery, bike, ...">
-            </div>
-        </div>
-        <div class="amountField expenseField">
-            <mat-label>Amount</mat-label>
-            <div class="inputField">
-                <span matPrefix class="rupee-prefix fieldPrefix">₹</span>
-                <input matInput placeholder="0.0">
-            </div>
-        </div>
-
-        <div class="dateField expenseField">
-            <mat-label>Date</mat-label>
-            <div class="inputField">
-                <mat-icon matPrefix class="fieldPrefix">calendar_today</mat-icon>
-                <input matInput [matDatepicker]="picker2" placeholder="MM/DD/YYYY">
-                <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
-                <mat-datepicker-toggle matIconSuffix [for]="picker2" />
-                <mat-datepicker #picker2 />
-            </div>
-        </div>
-
-        <div class="descriptionField expenseField">
-            <mat-label>Description</mat-label>
-            <div class="inputField">
-                <input matInput placeholder="e.g. Grocery, bike, ...">
-            </div>
-        </div>
-
-    </div>
-    <div class="expenseFooter">
-        <div class="expenseFooterText">
-            Expenses can be edited later
-        </div>
-        <div class="expenseFooterActions">
-            <button matButton="outlined" (click)="closeExpenseDialog()">Cancel</button>
-            <button matFab extended class="addExpBtn">
-                <mat-icon>add</mat-icon>
-                Save expense
-            </button>
-        </div>
-    </div>
+    </form>
 </div>

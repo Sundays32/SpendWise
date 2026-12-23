@@ -100,9 +100,12 @@
                         display: flex;
                         gap: 5px;
                         color: var(--accent-bronze);
+                        height: 24px;
+                        align-items: center;
 
                         mat-icon {
                             cursor: pointer;
+                            height: 24px;
                         }
                     }
                 }
