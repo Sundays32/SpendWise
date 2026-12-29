@@ -1,45 +1,30 @@
+
 import 'dotenv/config';
 
 import * as dns from 'node:dns';
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
 
+import app from './app.js';
 import { connectDatabase } from './config/database.js';
+import { env } from './config/env.js';
 
-// Use Cloudflare DNS for Node.js DNS resolution
+// DNS configuration for MongoDB Atlas connectivity.
 dns.setServers(['1.1.1.1', '1.0.0.1']);
 
-const app = express();
-
-app.use(helmet());
-
-app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || 'http://localhost:4200'
-}));
-
-app.use(express.json());
-
-app.get('/api/v1/health', (_req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'SpendWise API is running'
-  });
-});
-
-const PORT = Number(process.env.PORT || 3000);
-
-async function startServer() {
+const startServer = async (): Promise<void> => {
   try {
     await connectDatabase();
 
-    app.listen(PORT, () => {
-      console.log(`SpendWise API running on port ${PORT}`);
+    app.listen(env.PORT, () => {
+      console.log(
+        `SpendWise API running on port ${env.PORT}`
+      );
+
+      console.log(`Environment: ${env.NODE_ENV}`);
     });
   } catch (error) {
     console.error('Server startup failed:', error);
     process.exit(1);
   }
-}
+};
 
-startServer();
+void startServer();

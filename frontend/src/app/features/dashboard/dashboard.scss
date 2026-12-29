@@ -1,0 +1,17 @@
+.dashboardBody {
+    padding-left: 30px;
+    padding-top: 20px;
+
+    .welcomeSection {
+        .welcomeUser {
+            .welcomeText {
+                font-size: 35px;
+                font-weight: bold;
+                color: var(--text-primary);
+            }
+        }
+        .welcomeMsg{
+            color: var(--text-secondary);
+        }
+    }
+}

@@ -1,0 +1,49 @@
+<div class="categoriesBody">
+    <div class="categoriesSection pr-[15px]">
+        <div class="categoriesHeader flex justify-between items-center">
+            <div class="categoriesTitleSection">
+                <h1 class="categoriesText">
+                    Expense Category
+                </h1>
+                <div class="categoriesMsg">
+                    <p>Add, edit and manage your expense categories.</p>
+                </div>
+            </div>
+            <button matFab extended class="addcategoriesButton" (click)="openAddCategoriesDialog()">
+                <mat-icon>add</mat-icon>
+                Add Expense Category
+            </button>
+        </div>
+        <div class="categoriesDescBody">
+            @for(category of categoryList(); track category.id){
+            <div class="categoryCard">
+                <div class="categoryCardIcon">
+                    <div class="categoryImageBG">
+                        <img [src]="'/' + category.categoryIcon.categoryImage" [alt]="category.categoryName" />
+                    </div>
+                </div>
+                <div class="categoryCardTitle">
+                    <mat-label>{{category.categoryName}}</mat-label>
+                </div>
+                <div class="categoryCardDesc">
+                    <mat-label>{{category.categoryDescription}}</mat-label>
+                </div>
+                <div class="categoryCardFooter">
+                    <div class="categoryTransactionCount">
+                        <p>{{category.transactionCount}} transactions</p>
+                    </div>
+                    <div class="categoryActions">
+                        <button mat-icon-button aria-label="Edit category" (click)="openAddCategoriesDialog(category)">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+
+                        <button mat-icon-button aria-label="Delete category" (click)="deleteCategory(category)">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

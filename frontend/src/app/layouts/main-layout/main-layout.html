@@ -1,1 +1,24 @@
-<p>main-layout works!</p>
+<div class="mainLayout flex">
+    <app-side-nav class="w-[15%] h-[100vh] sidebar"></app-side-nav>
+    <div class="mainBody w-[100%] pt-[20px]">
+        <div class="mainHeader flex justify-center">
+            <div class="headerSearch w-[50%] flex items-center">
+                <input matInput id="searchBox" placeholder="Search" class="h-[30px] ml-[30px] searchBox w-[100%]">
+            </div>
+            <div class="headerActions flex justify-end w-[50%] h-[56px]">
+                <div class="headerActionSet flex gap-[10px] items-center">
+                    <div class="themeSelect flex items-center gap-[5px]">
+                        <mat-icon>wb_sunny</mat-icon>
+                        <mat-slide-toggle (click)="toggleTheme()"></mat-slide-toggle>
+                        <mat-icon class="rotate-90">brightness_2</mat-icon>
+                    </div>
+                    <mat-icon [matBadge]="notificationCount" [matBadgeHidden]="notificationCountHidden" class="notificationBell">notifications</mat-icon>
+                    <div class="userProfile">
+                        SR
+                    </div>
+                </div>
+            </div>
+        </div>
+        <router-outlet></router-outlet>
+    </div>
+</div>

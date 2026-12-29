@@ -1,0 +1,33 @@
+.navList {
+    padding: 0 20px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+
+    .navItem {
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        padding-left: 35px;
+        width: 180px;
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        mat-icon {
+            margin-right: 5px;
+        }
+
+        &.activeTab {
+            background: linear-gradient(90deg,
+                    var(--accent-gold) 0%,
+                    var(--accent-bronze) 30%,
+                    var(--accent-bronze) 65%,
+                    var(--accent-gold) 100%);
+            color: #FFFFFF;
+        }
+    }
+}
+
+.sideNavDivider{
+    margin: 0px 20px;
+}
