@@ -2,6 +2,7 @@
 import mongoose from 'mongoose';
 
 import { Category } from '../../models/category.model.js';
+import { Expense } from '../../models/expense.model.js';
 import { AppError } from '../../utils/app-errors.utils.js';
 
 import type {
@@ -93,35 +94,6 @@ export const updateCategory = async (
     throw new AppError(400, 'Invalid category ID');
   }
 
-  const updateData = {
-    ...(input.name !== undefined && {
-      name: input.name,
-    }),
-
-    ...(input.description !== undefined && {
-      description: input.description,
-    }),
-
-    ...(input.icon !== undefined && {
-      icon: input.icon,
-    }),
-
-    ...(input.color !== undefined && {
-      color: input.color,
-    }),
-
-    ...(input.image !== undefined && {
-      image: {
-        url: input.image.url,
-        publicId: input.image.publicId,
-      },
-    }),
-
-    ...(input.subcategories !== undefined && {
-      subcategories: input.subcategories,
-    }),
-  };
-
   try {
     const category = await Category.findOneAndUpdate(
       {
@@ -129,7 +101,7 @@ export const updateCategory = async (
         user: userId,
       },
       {
-        $set: updateData,
+        $set: input,
       },
       {
         new: true,
@@ -172,7 +144,8 @@ export const deleteCategory = async (
     throw new AppError(400, 'Invalid category ID');
   }
 
-  const category = await Category.findOneAndDelete({
+  // Verify that the category belongs to the logged-in user.
+  const category = await Category.findOne({
     _id: categoryId,
     user: userId,
   });
@@ -180,6 +153,25 @@ export const deleteCategory = async (
   if (!category) {
     throw new AppError(404, 'Category not found');
   }
+
+  // Check whether expenses are associated with this category.
+  const associatedExpenses = await Expense.countDocuments({
+    user: userId,
+    category: category._id,
+  });
+
+  if (associatedExpenses > 0) {
+    throw new AppError(
+      409,
+      `Cannot delete this category because ${associatedExpenses} expense(s) are associated with it. Please reassign or delete those expenses first.`
+    );
+  }
+
+  // Delete category only when no expenses are associated.
+  await Category.deleteOne({
+    _id: category._id,
+    user: userId,
+  });
 
   return category;
 };
