@@ -1,6 +1,18 @@
+
 import type { Request, Response, NextFunction } from 'express';
-import { registerSchema, loginSchema } from './auth.validation.js';
-import { registerUser, loginUser } from './auth.service.js';
+
+import {
+  registerUser,
+  loginUser,
+  getCurrentUser,
+} from './auth.service.js';
+
+import {
+  registerSchema,
+  loginSchema,
+} from './auth.validation.js';
+
+import { AppError } from '../../utils/app-errors.utils.js';
 
 export const register = async (
   req: Request,
@@ -54,6 +66,33 @@ export const login = async (
       success: true,
       message: 'Login successful',
       data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getMe = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    if (!req.userId) {
+      throw new AppError(
+        401,
+        'Authentication is required'
+      );
+    }
+
+    const user = await getCurrentUser(req.userId);
+
+    res.status(200).json({
+      success: true,
+      message: 'Authenticated user retrieved successfully',
+      data: {
+        user,
+      },
     });
   } catch (error) {
     next(error);
