@@ -1,49 +1,63 @@
 
 import { Routes } from '@angular/router';
 
-import { Dashboard } from './features/dashboard/dashboard';
-import { Expenses } from './features/expenses/expenses';
-import { Reports } from './features/reports/reports';
-import { Categories } from './features/categories/categories';
-
-import { Login } from './layouts/login/login';
-import { MainLayout } from './layouts/main-layout/main-layout';
-
-import { SignIn } from './layouts/login/sign-in/sign-in';
-import { Register } from './layouts/login/register/register';
-import { Forgotpw } from './layouts/login/forgotpw/forgotpw';
-
 export const routes: Routes = [
-  // Authentication layout
   {
     path: '',
-    component: Login,
+    loadComponent: () =>
+      import('./layouts/login/login').then(m => m.Login),
     children: [
-      { path: 'login', component: SignIn },
-      { path: 'register', component: Register },
-      { path: 'forgotpw', component: Forgotpw },
-      { path: '', component: SignIn }
-
+      {
+        path: 'login',
+        loadComponent: () =>
+          import('./layouts/login/sign-in/sign-in').then(m => m.SignIn)
+      },
+      {
+        path: 'register',
+        loadComponent: () =>
+          import('./layouts/login/register/register').then(m => m.Register)
+      },
+      {
+        path: 'forgotpw',
+        loadComponent: () =>
+          import('./layouts/login/forgotpw/forgotpw').then(m => m.Forgotpw)
+      },
+      {
+        path: '',
+        redirectTo: 'login',
+        pathMatch: 'full'
+      }
     ]
   },
-
-  // Main application layout
   {
     path: '',
-    component: MainLayout,
+    loadComponent: () =>
+      import('./layouts/main-layout/main-layout').then(m => m.MainLayout),
     children: [
-      { path: 'dashboard', component: Dashboard },
-      { path: 'expenses', component: Expenses },
-      { path: 'categories', component: Categories },
-      { path: 'reports', component: Reports }
-
-      // Add Settings here when its component is ready.
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./features/dashboard/dashboard').then(m => m.Dashboard)
+      },
+      {
+        path: 'expenses',
+        loadComponent: () =>
+          import('./features/expenses/expenses').then(m => m.Expenses)
+      },
+      {
+        path: 'categories',
+        loadComponent: () =>
+          import('./features/categories/categories').then(m => m.Categories)
+      },
+      {
+        path: 'reports',
+        loadComponent: () =>
+          import('./features/reports/reports').then(m => m.Reports)
+      }
     ]
   },
-
-  // Default route
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-
-  // Unknown routes
-  { path: '**', redirectTo: 'login' }
+  {
+    path: '**',
+    redirectTo: 'login'
+  }
 ];
