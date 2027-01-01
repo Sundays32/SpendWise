@@ -83,3 +83,20 @@ textarea {
         background-color: var(--bg-surface);
     }
 }
+
+.auth-snackbar {
+  --mdc-snackbar-container-color: #ffffff;
+  --mdc-snackbar-supporting-text-color: #2b2118;
+  --mat-snack-bar-button-color: #8c5828;
+
+  .mdc-snackbar__surface {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(140, 88, 40, 0.18);
+  }
+
+  .mat-mdc-snack-bar-label {
+    padding-right: 16px;
+  }
+}

@@ -1,0 +1,65 @@
+<div class="registerCardSection">
+    <div class="registerSection">
+        <div class="sectionHeader">
+            <div class="headerImg">
+                <img src="AddUser.svg" class="h-[100px] w-[80px] pr-[5px]">
+            </div>
+            <div class="welcomeTxt">
+                <h1>Register Now</h1>
+                <p>Create your SpendWise account.</p>
+            </div>
+        </div>
+        <div class="registerForm">
+            <form [formGroup]="registerForm" (ngSubmit)="register()" class="registerForm">
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">person</mat-icon>
+                    <input matInput formControlName="name" placeholder="Name">
+                </div>
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">email</mat-icon>
+                    <input matInput formControlName="email" placeholder="Email Address">
+                </div>
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">lock</mat-icon>
+                    <input matInput formControlName="password" placeholder="Password"
+                        [type]="hidePassword ? 'password' : 'text'">
+                    <button type="button" mat-icon-button matSuffix (click)="hidePassword = !hidePassword"
+                        [attr.aria-label]="'Toggle password visibility'" class="fieldSuffix">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                </div>
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">lock</mat-icon>
+                    <input matInput formControlName="confirmPassword" placeholder="Confirm Password"
+                        [type]="hideConfirmPassword ? 'password' : 'text'">
+                    <button type="button" mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword"
+                        [attr.aria-label]="'Toggle password visibility'" class="fieldSuffix">
+                        <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                </div>
+
+                <div class="registerBtnSection">
+                    <button matFab extended type="submit" class="registerBtn">
+                        Create Account
+                        <mat-icon>
+                            arrow_forward
+                        </mat-icon>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+        <div class="registerFooter">
+            <div class="signInSection">
+                <p class="signInMsg">
+                    Already have an account?
+                </p>
+                <div routerLink="/login" class="signInLink">
+                    <p>Sign In</p>
+                    <mat-icon>arrow_forward_ios</mat-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

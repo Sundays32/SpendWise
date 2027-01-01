@@ -1,0 +1,178 @@
+.signinCardSection {
+    display: flex;
+    justify-content: center;
+
+    .signinSection {
+        max-width: 400px;
+        width: 100%;
+
+        .sectionHeader {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding-top: 20px;
+
+            @media(min-width:950px) {
+                padding-top: 40px;
+            }
+
+            .headerImg {
+                background-color: var(--search-bg);
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                box-shadow: 0 0 20px 1px var(--accent-bronze);
+                margin-top: 20px;
+
+                @media(max-width:950px) {
+                    display: none;
+                }
+            }
+
+            .welcomeTxt {
+                margin-top: 10px;
+
+                h1 {
+                    font-size: 35px;
+                    font-weight: bold;
+                    color: var(--text-primary);
+                }
+
+                p {
+                    color: var(--text-secondary);
+                    font-weight: bold
+                }
+            }
+
+        }
+
+        .signinForm {
+            margin-top: 40px;
+
+            .loginForm {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                .inputField {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    min-width: 100px;
+                    max-width: 500px;
+                    background-color: var(--bg-primary);
+                    border-radius: 5px;
+                    height: 50px;
+                    margin-bottom: 20px;
+
+                    .fieldPrefix {
+                        display: flex;
+                        justify-content: center;
+                        width: 60px;
+                        font-size: 25px;
+                        color: var(--text-secondary);
+                    }
+
+                    input,
+                    textarea {
+                        height: 38px;
+                        width: 100%;
+                        font-weight: bold;
+                        color: var(--text-secondary);
+                        padding-left: 10px;
+                        border-radius: 10px;
+                        background-color: var(--bg-primary);
+
+                        &:focus-visible {
+                            outline: 2px solid var(--accent-gold) !important;
+                        }
+
+                    }
+
+                }
+
+                .forgotPWSection {
+                    color: var(--accent-bronze);
+                    font-weight: bold;
+                    display: flex;
+                    justify-content: center;
+                    width: 100%;
+                    margin-bottom: 20px;
+
+                    mat-label {
+                        width: 100%;
+                        max-width: 500px;
+                        display: flex;
+                        justify-content: end;
+                        cursor: pointer;
+                    }
+                }
+
+                .signInBtnSection {
+                    display: flex;
+                    justify-content: center;
+                    width: 100%;
+                    max-width: 500px;
+
+                    .signInBtn {
+                        height: 50px;
+                        padding: 0 25px;
+                        border-radius: 10px;
+                        background: linear-gradient(90deg,
+                                var(--accent-bronze),
+                                var(--accent-gold));
+                        color: #FFFFFF;
+                        font-weight: bold;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 5px;
+                        width: 100%;
+                        max-width: 500px;
+                        cursor: pointer;
+
+                        &::ng-deep mat-icon {
+                            color: #FFFFFF;
+                        }
+                    }
+
+                }
+            }
+
+        }
+
+        .signinFooter {
+            display: flex;
+            justify-content: center;
+            height: 136px;
+
+            .registerTextSection {
+                width: 100%;
+                max-width: 500px;
+                display: flex;
+                font-weight: bold;
+                gap: 10px;
+                justify-content: center;
+                align-items: center;
+
+                .registerMsg {
+                    color: var(--text-secondary);
+                }
+
+                .registerLink {
+                    color: var(--accent-gold);
+                    cursor: pointer;
+                    display: flex;
+                    // gap: 5px;
+                    align-items: center;
+
+                    mat-icon {
+                        font-size: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
