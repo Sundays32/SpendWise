@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { User } from '../../entities/User';
 import { CurrentUserService } from '../../core/services/currentUser.service';
+import { AuthService } from '../../core/services/auth.service';
+import { AuthUser } from '../../entities/Auth';
 
 @Component({
   imports: [],
@@ -9,6 +11,10 @@ import { CurrentUserService } from '../../core/services/currentUser.service';
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
-  public currentUserService = inject(CurrentUserService);
-  public user: User = this.currentUserService.currentUser();
+  private authService = inject(AuthService);
+  public user: AuthUser | null = this.authService.currentUser();
+
+  ngOnInit(){
+    console.log(this.user)
+  }
 }

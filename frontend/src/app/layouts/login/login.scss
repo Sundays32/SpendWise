@@ -1,0 +1,46 @@
+.loginPageBody {
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    .loginPageFullCard {
+        background-color: var(--bg-elevated);
+        width: 90%;
+        height: 90%;
+        display: flex;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 8px 10px 25px 5px var(--search-bg);
+
+        @media(max-width:950px) {
+            flex-direction: column;
+
+            .loginCardSection {
+                width: 100% !important;
+
+                &.leftSectionCard {
+                    height: 20% !important;
+                    width: 100% !important;
+                    background-image: url('/banner_Wide_Mobile.png') !important;
+                }
+
+                &.rightSectionCard {
+                    height: 80% !important;
+                }
+            }
+        }
+
+        .loginCardSection {
+            width: 50%;
+
+            &.leftSectionCard {
+                background-image: url('/banner_Wide.png');
+                background-size: cover;
+                background-position: center;
+            }
+
+        }
+    }
+}

@@ -1,0 +1,50 @@
+<div class="signinCardSection">
+    <div class="signinSection">
+        <div class="sectionHeader">
+            <div class="headerImg">
+                <img src="wallet.svg" class="h-[100px] w-[100px] pr-[5px]">
+            </div>
+            <div class="welcomeTxt">
+                <h1>Welcome Back!</h1>
+                <p>Sign in to your SpendWise account.</p>
+            </div>
+        </div>
+        <div class="signinForm">
+            <form [formGroup]="loginForm" (ngSubmit)="login()" class="loginForm">
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">email</mat-icon>
+                    <input matInput formControlName="email" placeholder="Email Address">
+                </div>
+                <div class="inputField">
+                    <mat-icon matPrefix class="fieldPrefix">lock</mat-icon>
+                    <input matInput formControlName="password" placeholder="Password" type="password">
+                </div>
+
+                <div class="forgotPWSection">
+                    <mat-label routerLink="/forgotpw">Forgot Password?</mat-label>
+                </div>
+                <div class="signInBtnSection">
+                    <button matFab extended type="submit" class="signInBtn">
+                        Sign In
+                        <mat-icon>
+                            arrow_forward
+                        </mat-icon>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+        <div class="signinFooter">
+            <div class="registerTextSection">
+                <p class="registerMsg">
+                    Don't have an account?
+                </p>
+                <div routerLink="/register" class="registerLink">
+                    <p>Register Now</p>
+                    <mat-icon>arrow_forward_ios</mat-icon>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
