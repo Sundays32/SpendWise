@@ -30,6 +30,7 @@ app.use(helmet());
 const allowedOrigins = [
   env.CLIENT_ORIGIN,
   'http://localhost:4200',
+  // 'https://sundays32.github.io'
 ];
 
 app.use(
