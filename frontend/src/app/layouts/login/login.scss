@@ -23,7 +23,7 @@
                 &.leftSectionCard {
                     height: 20% !important;
                     width: 100% !important;
-                    background-image: url('banner_Wide_Mobile.png') !important;
+                    background-image: url('../../../assets/images/banner_Wide_Mobile.png') !important;
                 }
 
                 &.rightSectionCard {
@@ -36,7 +36,7 @@
             width: 50%;
 
             &.leftSectionCard {
-                background-image: url('banner_Wide.png');
+                background-image: url('../../../assets/images/banner_Wide.png');
                 background-size: cover;
                 background-position: center;
             }
