@@ -27,9 +27,14 @@ app.set('trust proxy', 1);
 // Security Middleware
 app.use(helmet());
 
+const allowedOrigins = [
+  env.CLIENT_ORIGIN,
+  'http://localhost:4200',
+];
+
 app.use(
   cors({
-    origin: env.CLIENT_ORIGIN,
+    origin: allowedOrigins,
   })
 );
 
